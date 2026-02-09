@@ -1,0 +1,160 @@
+1
+00:00:00,000 --> 00:00:03,240
+Speaker:
+Today, many new tools help
+people generate text, images or
+
+2
+00:00:03,240 --> 00:00:06,879
+Speaker:
+videos by typing instructions
+into a chat box.
+
+3
+00:00:06,879 --> 00:00:09,119
+Speaker:
+You write something, the system
+responds.
+
+4
+00:00:09,119 --> 00:00:10,519
+Speaker:
+You change the instruction.
+
+5
+00:00:10,519 --> 00:00:11,759
+Speaker:
+It responds again.
+
+6
+00:00:11,759 --> 00:00:15,279
+Speaker:
+This works well for simple one
+time tasks, but when the work
+
+7
+00:00:15,279 --> 00:00:17,960
+Speaker:
+becomes more complex, problems
+start to appear.
+
+8
+00:00:17,960 --> 00:00:19,160
+Speaker:
+If you want to create something
+
+9
+00:00:19,160 --> 00:00:20,519
+Speaker:
+in multiple steps, you have to
+
+10
+00:00:20,519 --> 00:00:22,500
+Speaker:
+remember what you asked before,
+
+11
+00:00:22,500 --> 00:00:24,679
+Speaker:
+repeat instructions and hope the
+
+12
+00:00:24,679 --> 00:00:26,600
+Speaker:
+system understands the full
+
+13
+00:00:26,600 --> 00:00:27,359
+Speaker:
+context.
+
+14
+00:00:27,359 --> 00:00:29,960
+Speaker:
+Small changes often require
+starting over.
+
+15
+00:00:29,960 --> 00:00:33,320
+Speaker:
+Running the same task twice can
+give different results, and
+
+16
+00:00:33,320 --> 00:00:36,600
+Speaker:
+there is no clear way to see how
+everything fits together.
+
+17
+00:00:36,600 --> 00:00:39,479
+Speaker:
+This makes the process hard to
+control, hard to repeat, and
+
+18
+00:00:39,479 --> 00:00:40,640
+Speaker:
+hard to scale.
+
+19
+00:00:40,640 --> 00:00:43,439
+Speaker:
+That is the limitation of chat
+based tools.
+
+20
+00:00:43,439 --> 00:00:45,840
+Speaker:
+Open canvas approaches this
+differently.
+
+21
+00:00:45,840 --> 00:00:48,880
+Speaker:
+Instead of typing everything
+into a chat, open Canvas lets
+
+22
+00:00:48,880 --> 00:00:50,600
+Speaker:
+you design the process visually.
+
+23
+00:00:50,600 --> 00:00:51,960
+Speaker:
+You work on a canvas.
+
+24
+00:00:51,960 --> 00:00:54,000
+Speaker:
+Each step is represented as a
+block.
+
+25
+00:00:54,000 --> 00:00:56,840
+Speaker:
+These blocks are connected to
+show how information flows.
+
+26
+00:00:56,840 --> 00:01:00,280
+Speaker:
+You can clearly see what goes
+in, what happens at each step,
+
+27
+00:01:00,280 --> 00:01:01,399
+Speaker:
+and what comes out.
+
+28
+00:01:01,399 --> 00:01:04,519
+Speaker:
+This makes the process easier to
+understand and easier to manage.
+
+29
+00:01:04,519 --> 00:01:06,000
+Speaker:
+Okay, let's roll the intro.
