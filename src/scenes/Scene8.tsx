@@ -7,6 +7,8 @@ import {
     useVideoConfig,
     staticFile,
     Img,
+    OffthreadVideo,
+    Sequence,
 } from "remotion";
 import { NoiseBackground } from "../components/NoiseBackground";
 
@@ -340,6 +342,22 @@ export const Scene8: React.FC = () => {
                                                     </svg>
                                                     <span style={{ fontSize: 9, color: "rgba(255,255,255,0.3)" }}>Generating...</span>
                                                 </div>
+                                            ) : node.id === "veo3" ? (
+                                                <Sequence from={V3_LOAD_DONE} layout="none">
+                                                    <OffthreadVideo
+                                                        src={staticFile("man-with-cat/man with cat output video from veo 3.mp4")}
+                                                        muted
+                                                        startFrom={1}
+                                                        style={{
+                                                            width: "100%",
+                                                            height: Math.max(h - 46, 0),
+                                                            objectFit: "contain",
+                                                            borderRadius: 6,
+                                                            background: "rgba(0,0,0,0.3)",
+                                                            opacity: imgOp,
+                                                        }}
+                                                    />
+                                                </Sequence>
                                             ) : (
                                                 <Img src={staticFile(node.image)} style={{
                                                     width: "100%",

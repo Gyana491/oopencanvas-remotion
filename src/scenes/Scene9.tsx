@@ -5,6 +5,7 @@ import {
     interpolate,
     staticFile,
     Img,
+    OffthreadVideo,
 } from "remotion";
 import { NoiseBackground } from "../components/NoiseBackground";
 
@@ -348,13 +349,28 @@ export const Scene9: React.FC = () => {
                                             </div>
                                         )}
                                         {node.image && (
-                                            <Img src={staticFile(node.image)} style={{
-                                                width: "100%",
-                                                height: Math.max(node.h - 46, 0),
-                                                objectFit: "contain",
-                                                borderRadius: 6,
-                                                background: "rgba(0,0,0,0.3)",
-                                            }} />
+                                            node.id === "veo3" ? (
+                                                <OffthreadVideo
+                                                    src={staticFile("man-with-cat/man with cat output video from veo 3.mp4")}
+                                                    muted
+                                                    startFrom={1}
+                                                    style={{
+                                                        width: "100%",
+                                                        height: Math.max(node.h - 46, 0),
+                                                        objectFit: "contain",
+                                                        borderRadius: 6,
+                                                        background: "rgba(0,0,0,0.3)",
+                                                    }}
+                                                />
+                                            ) : (
+                                                <Img src={staticFile(node.image)} style={{
+                                                    width: "100%",
+                                                    height: Math.max(node.h - 46, 0),
+                                                    objectFit: "contain",
+                                                    borderRadius: 6,
+                                                    background: "rgba(0,0,0,0.3)",
+                                                }} />
+                                            )
                                         )}
                                     </div>
                                     {/* Connection handles */}
