@@ -8,7 +8,10 @@ import {
     staticFile,
     Img,
 } from "remotion";
+import { loadFont } from "@remotion/google-fonts/DMSans";
 import { NoiseBackground } from "../components/NoiseBackground";
+
+const { fontFamily: dmSans } = loadFont();
 
 /**
  * Scene 6 — "The Limitation" (frames 1098-1303 global, 205 local, ~6.8s)
@@ -85,7 +88,7 @@ export const Scene6: React.FC = () => {
     const chatRedTint = interpolate(frame, [170, 200], [0, 0.1], { extrapolateRight: "clamp" });
 
     return (
-        <AbsoluteFill style={{ fontFamily: "'Inter', sans-serif" }}>
+        <AbsoluteFill style={{ fontFamily: dmSans }}>
             <NoiseBackground />
 
             {/* Red ambient glow */}
@@ -139,16 +142,53 @@ export const Scene6: React.FC = () => {
 
             {/* ════ PHASE 2: THE LIMITATION + animated chat list ════ */}
             <AbsoluteFill style={{ opacity: p2Op }}>
-                {/* Layout: chat list (left) | title (center-right) */}
+                {/* Vertical centered layout: title at top, chat below */}
                 <div style={{
                     position: "absolute", inset: 0,
-                    display: "flex", alignItems: "center",
-                    padding: "0 80px",
-                    gap: 60,
+                    display: "flex", flexDirection: "column",
+                    alignItems: "center", justifyContent: "center",
+                    gap: 30,
+                    padding: "60px 80px",
                 }}>
-                    {/* ─── Animated chat window ─── */}
+                    {/* ─── Title + subtitle (top) ─── */}
                     <div style={{
-                        width: 420, height: 620, flexShrink: 0,
+                        display: "flex", flexDirection: "column",
+                        alignItems: "center", gap: 18,
+                        flexShrink: 0,
+                    }}>
+                        {/* Decorative top accent */}
+                        <div style={{ width: 80, height: 4, borderRadius: 2, background: `rgba(239,68,68,${titleScale})` }} />
+
+                        <div style={{
+                            fontSize: 110, fontWeight: 900, color: "#ef4444",
+                            textTransform: "uppercase", letterSpacing: -3,
+                            lineHeight: 0.9, textAlign: "center",
+                            transform: `scale(${titleScale})`,
+                            textShadow: "0 0 60px rgba(239,68,68,0.5), 0 0 140px rgba(239,68,68,0.25)",
+                        }}>
+                            THE LIMITATION
+                        </div>
+
+                        {/* Subtitle */}
+                        <div style={{
+                            opacity: subOp,
+                            transform: `translateY(${subY}px)`,
+                            display: "flex", alignItems: "center", gap: 14,
+                        }}>
+                            <div style={{ width: 50, height: 2, background: "rgba(255,255,255,0.15)" }} />
+                            <span style={{
+                                fontSize: 26, fontWeight: 500, color: "rgba(255,255,255,0.5)",
+                                letterSpacing: 4, textTransform: "uppercase",
+                            }}>
+                                of chat-based tools
+                            </span>
+                            <div style={{ width: 50, height: 2, background: "rgba(255,255,255,0.15)" }} />
+                        </div>
+                    </div>
+
+                    {/* ─── Animated chat window (below title) ─── */}
+                    <div style={{
+                        width: 740, height: 600, flexShrink: 0,
                         background: "rgba(18,18,18,0.92)",
                         backdropFilter: "blur(16px)",
                         borderRadius: 22, overflow: "hidden",
@@ -159,25 +199,25 @@ export const Scene6: React.FC = () => {
                     }}>
                         {/* Header */}
                         <div style={{
-                            height: 40, borderBottom: "1px solid rgba(255,255,255,0.06)",
-                            display: "flex", alignItems: "center", padding: "0 14px", gap: 6,
+                            height: 48, borderBottom: "1px solid rgba(255,255,255,0.06)",
+                            display: "flex", alignItems: "center", padding: "0 18px", gap: 7,
                             background: "rgba(18,18,18,0.95)",
                         }}>
-                            <div style={{ width: 9, height: 9, borderRadius: "50%", background: "#ff5f57" }} />
-                            <div style={{ width: 9, height: 9, borderRadius: "50%", background: "#febc2e" }} />
-                            <div style={{ width: 9, height: 9, borderRadius: "50%", background: "#28c840" }} />
-                            <span style={{ marginLeft: 8, color: "rgba(255,255,255,0.2)", fontSize: 11 }}>AI Assistant</span>
+                            <div style={{ width: 11, height: 11, borderRadius: "50%", background: "#ff5f57" }} />
+                            <div style={{ width: 11, height: 11, borderRadius: "50%", background: "#febc2e" }} />
+                            <div style={{ width: 11, height: 11, borderRadius: "50%", background: "#28c840" }} />
+                            <span style={{ marginLeft: 10, color: "rgba(255,255,255,0.25)", fontSize: 13, fontWeight: 500 }}>AI Assistant</span>
                             <div style={{ flex: 1 }} />
-                            <span style={{ color: "rgba(255,255,255,0.1)", fontSize: 9 }}>12 messages</span>
+                            <span style={{ color: "rgba(255,255,255,0.12)", fontSize: 11 }}>12 messages</span>
                         </div>
 
                         {/* Messages — wave in staggered */}
                         <div style={{
                             overflow: "hidden", position: "relative",
-                            height: "calc(100% - 84px)",
+                            height: "calc(100% - 90px)",
                         }}>
                             <div style={{
-                                padding: 14, display: "flex", flexDirection: "column", gap: 10,
+                                padding: 18, display: "flex", flexDirection: "column", gap: 14,
                                 transform: `translateY(${chatScroll}px)`,
                             }}>
                                 {CHAT_MSGS.map((msg, i) => {
@@ -190,36 +230,36 @@ export const Scene6: React.FC = () => {
                                     return (
                                         <div key={i} style={{
                                             alignSelf: isUser ? "flex-end" : "flex-start",
-                                            maxWidth: "80%",
+                                            maxWidth: "75%",
                                             opacity: msgSpring,
                                             transform: `translateX(${slideX}px)`,
                                         }}>
-                                            <div style={{ display: "flex", alignItems: "center", gap: 4, marginBottom: 2 }}>
+                                            <div style={{ display: "flex", alignItems: "center", gap: 5, marginBottom: 3 }}>
                                                 <div style={{
-                                                    width: 14, height: 14, borderRadius: "50%",
+                                                    width: 18, height: 18, borderRadius: "50%",
                                                     background: isUser ? "#3b82f6" : "#10b981",
                                                     display: "flex", alignItems: "center", justifyContent: "center",
-                                                    fontSize: 7, color: "white", fontWeight: 700,
+                                                    fontSize: 9, color: "white", fontWeight: 700,
                                                 }}>{isUser ? "U" : "A"}</div>
-                                                <span style={{ fontSize: 8, color: "rgba(255,255,255,0.2)" }}>
+                                                <span style={{ fontSize: 10, color: "rgba(255,255,255,0.25)" }}>
                                                     {isUser ? "You" : "AI"}
                                                 </span>
                                             </div>
                                             <div style={{
-                                                padding: msg.image ? "6px" : "6px 12px",
-                                                borderRadius: isUser ? "10px 10px 3px 10px" : "10px 10px 10px 3px",
+                                                padding: msg.image ? "8px" : "9px 16px",
+                                                borderRadius: isUser ? "12px 12px 4px 12px" : "12px 12px 12px 4px",
                                                 background: isUser ? "linear-gradient(135deg, #3b82f6, #2563eb)" : "rgba(255,255,255,0.06)",
                                                 color: isUser ? "white" : "rgba(255,255,255,0.6)",
-                                                fontSize: 10, lineHeight: 1.5,
+                                                fontSize: 13, lineHeight: 1.5,
                                             }}>
                                                 <div>{msg.text}</div>
                                                 {msg.image && (
                                                     <div style={{
-                                                        marginTop: 5, borderRadius: 7, overflow: "hidden",
+                                                        marginTop: 6, borderRadius: 8, overflow: "hidden",
                                                         border: "1px solid rgba(255,255,255,0.06)",
                                                     }}>
                                                         <Img src={staticFile(msg.image)} style={{
-                                                            width: "100%", maxHeight: 80,
+                                                            width: "100%", maxHeight: 100,
                                                             objectFit: "contain", background: "rgba(0,0,0,0.3)",
                                                         }} />
                                                     </div>
@@ -233,19 +273,20 @@ export const Scene6: React.FC = () => {
 
                         {/* Input bar */}
                         <div style={{
-                            height: 42, borderTop: "1px solid rgba(255,255,255,0.06)",
-                            padding: 7, display: "flex", gap: 6, background: "rgba(18,18,18,0.95)",
+                            height: 48, borderTop: "1px solid rgba(255,255,255,0.06)",
+                            padding: 8, display: "flex", gap: 8, background: "rgba(18,18,18,0.95)",
+                            position: "absolute", bottom: 0, left: 0, right: 0,
                         }}>
                             <div style={{
-                                flex: 1, background: "rgba(255,255,255,0.04)", borderRadius: 7,
-                                display: "flex", alignItems: "center", padding: "0 10px",
-                                color: "rgba(255,255,255,0.12)", fontSize: 10,
+                                flex: 1, background: "rgba(255,255,255,0.04)", borderRadius: 8,
+                                display: "flex", alignItems: "center", padding: "0 14px",
+                                color: "rgba(255,255,255,0.15)", fontSize: 13,
                             }}>Type a message…</div>
                             <div style={{
-                                width: 28, height: 28, borderRadius: 6, background: "#3b82f6",
+                                width: 32, height: 32, borderRadius: 7, background: "#3b82f6",
                                 display: "flex", alignItems: "center", justifyContent: "center",
                             }}>
-                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2">
                                     <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
                                 </svg>
                             </div>
@@ -259,57 +300,23 @@ export const Scene6: React.FC = () => {
                         }} />
                     </div>
 
-                    {/* ─── Title + subtitle ─── */}
+                    {/* Arrow indicator */}
                     <div style={{
-                        flex: 1, display: "flex", flexDirection: "column",
-                        alignItems: "center", justifyContent: "center", gap: 24,
+                        opacity: subOp,
+                        display: "flex", alignItems: "center", gap: 10,
+                        marginTop: -10,
                     }}>
-                        {/* Decorative top accent */}
-                        <div style={{ width: 60, height: 3, borderRadius: 2, background: "#ef4444" }} />
-
-                        <div style={{
-                            fontSize: 120, fontWeight: 900, color: "#ef4444",
-                            textTransform: "uppercase", letterSpacing: -3,
-                            lineHeight: 0.95, textAlign: "center",
-                            transform: `scale(${titleScale})`,
-                            textShadow: "0 0 60px rgba(239,68,68,0.45), 0 0 140px rgba(239,68,68,0.2)",
-                        }}>
-                            THE<br />LIMITATION
-                        </div>
-
-                        {/* Subtitle */}
-                        <div style={{
-                            opacity: subOp,
-                            transform: `translateY(${subY}px)`,
-                            display: "flex", alignItems: "center", gap: 16,
-                        }}>
-                            <div style={{ width: 36, height: 1, background: "rgba(255,255,255,0.15)" }} />
-                            <span style={{
-                                fontSize: 24, fontWeight: 400, color: "rgba(255,255,255,0.45)",
-                                letterSpacing: 6, textTransform: "uppercase",
-                            }}>
-                                of chat-based tools
-                            </span>
-                            <div style={{ width: 36, height: 1, background: "rgba(255,255,255,0.15)" }} />
-                        </div>
-
-                        {/* Arrow pointing to chat */}
-                        <div style={{
-                            opacity: subOp,
-                            display: "flex", alignItems: "center", gap: 10,
-                            marginTop: 8,
-                        }}>
-                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none"
-                                stroke="rgba(239,68,68,0.4)" strokeWidth="1.5">
-                                <path d="M19 12H5M5 12l7-7M5 12l7 7" />
-                            </svg>
-                            <span style={{ fontSize: 13, color: "rgba(255,255,255,0.2)", fontWeight: 400, letterSpacing: 1 }}>
-                                this is all you get
-                            </span>
-                        </div>
-
-                        {/* Decorative bottom accent */}
-                        <div style={{ width: 40, height: 2, borderRadius: 2, background: "rgba(239,68,68,0.3)", marginTop: 4 }} />
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="rgba(239,68,68,0.5)" strokeWidth="2">
+                            <path d="M12 5v14M12 19l-7-7M12 19l7-7" />
+                        </svg>
+                        <span style={{ fontSize: 14, color: "rgba(255,255,255,0.25)", fontWeight: 400, letterSpacing: 1 }}>
+                            this is all you get
+                        </span>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="rgba(239,68,68,0.5)" strokeWidth="2">
+                            <path d="M12 5v14M12 19l-7-7M12 19l7-7" />
+                        </svg>
                     </div>
                 </div>
             </AbsoluteFill>

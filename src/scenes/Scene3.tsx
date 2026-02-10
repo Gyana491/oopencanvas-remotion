@@ -8,7 +8,10 @@ import {
     staticFile,
     Img,
 } from "remotion";
+import { loadFont } from "@remotion/google-fonts/DMSans";
 import { NoiseBackground } from "../components/NoiseBackground";
+
+const { fontFamily: dmSans } = loadFont();
 
 /**
  * Scene 3 — "Simple → Complex" (frames 353-539 global, 186 local, ~6.2s)
@@ -113,7 +116,11 @@ export const Scene3: React.FC = () => {
     /* ═══════ ACT 2: "Complex." (50-70) ═══════ */
     const complexTextOp = interpolate(frame, [50, 60], [0, 1], { extrapolateRight: "clamp" });
     const complexTextScale = spring({ frame: frame - 50, fps, config: { stiffness: 160, damping: 14 } });
-    const complexTextFade = interpolate(frame, [90, 100], [1, 0.12], { extrapolateRight: "clamp" });
+    const complexTextFade = 1; // Keep visible - it's the key word
+    
+    /* Highlight pulse on "complex" word */
+    const complexHighlight = interpolate(frame, [52, 60, 75, 85], [0, 1, 1, 0], { extrapolateRight: "clamp" });
+    const complexGlow = 0.6 + Math.sin((frame - 50) * 0.15) * 0.4;
 
     /* ═══════ ACT 3: Scattered windows (70-160) ═══════ */
     const windowSprings = WINDOWS.map((_, i) =>
@@ -150,7 +157,7 @@ export const Scene3: React.FC = () => {
     const punchScale = spring({ frame: frame - 158, fps, config: { stiffness: 180, damping: 12 } });
 
     return (
-        <AbsoluteFill style={{ fontFamily: "'Inter', sans-serif" }}>
+        <AbsoluteFill style={{ fontFamily: dmSans }}>
             <NoiseBackground />
 
             <AbsoluteFill style={{ transform: `translateX(${shake}px)` }}>
@@ -256,8 +263,38 @@ export const Scene3: React.FC = () => {
                 }}>
                     <span style={{
                         fontSize: 72, fontWeight: 200, color: "white", letterSpacing: -2,
+                        position: "relative",
                     }}>
-                        Complex<span style={{ color: "#ef4444" }}>.</span>
+                        <span style={{
+                            position: "relative",
+                            display: "inline-block",
+                        }}>
+                            Complex
+                            {/* Animated highlight glow */}
+                            {complexHighlight > 0 && (
+                                <>
+                                    <div style={{
+                                        position: "absolute",
+                                        inset: "-12px -20px",
+                                        background: `radial-gradient(ellipse, rgba(239,68,68,${complexHighlight * complexGlow * 0.25}) 0%, transparent 70%)`,
+                                        filter: "blur(20px)",
+                                        pointerEvents: "none",
+                                    }} />
+                                    <div style={{
+                                        position: "absolute",
+                                        bottom: -6,
+                                        left: "50%",
+                                        transform: "translateX(-50%)",
+                                        width: `${complexHighlight * 100}%`,
+                                        height: 3,
+                                        background: `rgba(239,68,68,${complexGlow})`,
+                                        borderRadius: 2,
+                                        boxShadow: `0 0 20px rgba(239,68,68,${complexGlow * 0.8})`,
+                                    }} />
+                                </>
+                            )}
+                        </span>
+                        <span style={{ color: "#ef4444" }}>.</span>
                     </span>
                 </div>
 
