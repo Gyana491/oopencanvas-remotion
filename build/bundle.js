@@ -97,22 +97,24 @@ const NoiseBackground = () => {
 
 
 
-const MESSAGES = [
-  { text: "Generate a logo for a coffee shop.", isUser: true, start: 180 },
-  { text: "Here are 3 distinct logo concepts...", isUser: false, start: 210 },
-  { text: "Make it more modern and minimal.", isUser: true, start: 270 },
-  { text: "Updated with minimal geometric shapes...", isUser: false, start: 300 }
+const CHAT_MESSAGES = [
+  { text: "Write a poem about a cat.", isUser: true, start: 120 },
+  { text: "In the moonlit night...", isUser: false, start: 150 },
+  { text: "Make it funnier.", isUser: true, start: 200 },
+  { text: "A cat stepped on a piano key...", isUser: false, start: 240 }
 ];
 const Scene1 = () => {
   const frame = (0,esm.useCurrentFrame)();
   const { fps } = (0,esm.useVideoConfig)();
-  const typing1Opacity = (0,esm.interpolate)(frame, [90, 100], [0, 1]);
-  const typing1remove = (0,esm.interpolate)(frame, [170, 180], [1, 0]);
-  const typing2Opacity = (0,esm.interpolate)(frame, [240, 250], [0, 1]);
-  const typing2remove = (0,esm.interpolate)(frame, [260, 270], [1, 0]);
+  const uiOpacity = (0,esm.interpolate)(frame, [0, 30], [0, 1]);
   return /* @__PURE__ */ (0,jsx_runtime.jsxs)(esm.AbsoluteFill, { style: { fontFamily: "'Inter', sans-serif" }, children: [
     /* @__PURE__ */ (0,jsx_runtime.jsx)(NoiseBackground, {}),
-    /* @__PURE__ */ (0,jsx_runtime.jsx)(esm.AbsoluteFill, { style: { display: "flex", alignItems: "center", justifyContent: "center" }, children: /* @__PURE__ */ (0,jsx_runtime.jsxs)("div", { style: {
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(esm.AbsoluteFill, { style: {
+      display: "flex",
+      justifyContent: "center",
+      alignItems: "center",
+      opacity: uiOpacity
+    }, children: /* @__PURE__ */ (0,jsx_runtime.jsxs)("div", { style: {
       width: 800,
       height: 900,
       background: "rgba(20,20,20,0.8)",
@@ -121,27 +123,34 @@ const Scene1 = () => {
       border: "1px solid rgba(255,255,255,0.08)",
       display: "flex",
       flexDirection: "column",
-      overflow: "hidden"
+      overflow: "hidden",
+      boxShadow: "0 50px 100px -20px rgba(0,0,0,0.7)"
     }, children: [
-      /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: { height: 60, borderBottom: "1px solid rgba(255,255,255,0.06)" } }),
-      /* @__PURE__ */ (0,jsx_runtime.jsxs)("div", { style: { flex: 1, padding: 30, display: "flex", flexDirection: "column", gap: 20 }, children: [
-        MESSAGES.map((msg, i) => {
-          if (frame < msg.start) return null;
-          const scale = (0,esm.spring)({ frame: frame - msg.start, fps, config: { stiffness: 150 } });
-          return /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: {
-            alignSelf: msg.isUser ? "flex-end" : "flex-start",
-            padding: "16px 24px",
-            background: msg.isUser ? "#3b82f6" : "rgba(255,255,255,0.1)",
-            borderRadius: 16,
-            color: "white",
-            maxWidth: "70%",
-            transform: `scale(${scale})`,
-            transformOrigin: msg.isUser ? "bottom right" : "bottom left"
-          }, children: msg.text }, i);
-        }),
-        typing1Opacity > 0 && typing1remove > 0 && /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: { alignSelf: "flex-end", opacity: typing1Opacity * typing1remove, color: "#aaa" }, children: "user is typing..." }),
-        typing2Opacity > 0 && typing2remove > 0 && /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: { alignSelf: "flex-end", opacity: typing2Opacity * typing2remove, color: "#aaa" }, children: "user is typing..." })
+      /* @__PURE__ */ (0,jsx_runtime.jsxs)("div", { style: { height: 60, borderBottom: "1px solid rgba(255,255,255,0.06)", display: "flex", alignItems: "center", padding: "0 20px", gap: 10 }, children: [
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: { width: 12, height: 12, borderRadius: "50%", background: "#ff5f57" } }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: { width: 12, height: 12, borderRadius: "50%", background: "#febc2e" } }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: { width: 12, height: 12, borderRadius: "50%", background: "#28c840" } })
       ] }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: { flex: 1, padding: 30, display: "flex", flexDirection: "column", gap: 20 }, children: CHAT_MESSAGES.map((msg, i) => {
+        if (frame < msg.start) return null;
+        const progress = (0,esm.spring)({
+          frame: frame - msg.start,
+          fps,
+          config: { stiffness: 150, damping: 20 }
+        });
+        return /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: {
+          alignSelf: msg.isUser ? "flex-end" : "flex-start",
+          maxWidth: "70%",
+          padding: "16px 24px",
+          borderRadius: 20,
+          background: msg.isUser ? "#3b82f6" : "rgba(255,255,255,0.1)",
+          color: "white",
+          fontSize: 20,
+          transform: `scale(${progress})`,
+          transformOrigin: msg.isUser ? "bottom right" : "bottom left",
+          opacity: progress
+        }, children: msg.text }, i);
+      }) }),
       /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: { height: 80, borderTop: "1px solid rgba(255,255,255,0.06)", padding: 20 }, children: /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: { width: "100%", height: "100%", background: "rgba(255,255,255,0.05)", borderRadius: 12 } }) })
     ] }) })
   ] });
@@ -155,48 +164,70 @@ const Scene1 = () => {
 const Scene2 = () => {
   const frame = (0,esm.useCurrentFrame)();
   const { fps } = (0,esm.useVideoConfig)();
-  const scrollY = (0,esm.interpolate)(frame, [150, 300], [0, -800], { extrapolateRight: "clamp" });
-  const ghostOpacity = (0,esm.interpolate)(frame, [270, 300], [0, 0.5]);
-  const dimOpacity = (0,esm.interpolate)(frame, [360, 400], [0, 0.8]);
+  const scrollY = (0,esm.interpolate)(frame, [50, 200, 400], [0, -500, -1500], { extrapolateRight: "clamp" });
+  const fogOpacity = (0,esm.interpolate)(frame, [150, 350], [0, 0.9]);
   return /* @__PURE__ */ (0,jsx_runtime.jsxs)(esm.AbsoluteFill, { style: { fontFamily: "'Inter', sans-serif" }, children: [
     /* @__PURE__ */ (0,jsx_runtime.jsx)(NoiseBackground, {}),
-    /* @__PURE__ */ (0,jsx_runtime.jsx)(esm.AbsoluteFill, { style: { display: "flex", alignItems: "center", justifyContent: "center" }, children: /* @__PURE__ */ (0,jsx_runtime.jsxs)("div", { style: {
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(esm.AbsoluteFill, { style: {
+      display: "flex",
+      justifyContent: "center",
+      alignItems: "center"
+    }, children: /* @__PURE__ */ (0,jsx_runtime.jsxs)("div", { style: {
       width: 800,
       height: 900,
       background: "rgba(20,20,20,0.8)",
+      backdropFilter: "blur(20px)",
       borderRadius: 24,
       border: "1px solid rgba(255,255,255,0.08)",
+      display: "flex",
+      flexDirection: "column",
       overflow: "hidden",
       position: "relative"
     }, children: [
-      /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: { height: 60, borderBottom: "1px solid rgba(255,255,255,0.06)" } }),
-      /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: { padding: 30, display: "flex", flexDirection: "column", gap: 20, transform: `translateY(${scrollY}px)` }, children: Array.from({ length: 15 }).map((_, i) => /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: {
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: { height: 60, borderBottom: "1px solid rgba(255,255,255,0.06)", zIndex: 10, background: "rgba(20,20,20,0.9)" } }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: {
+        flex: 1,
+        overflow: "hidden",
+        position: "relative"
+      }, children: /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: {
+        padding: 30,
+        display: "flex",
+        flexDirection: "column",
+        gap: 20,
+        transform: `translateY(${scrollY}px)`
+      }, children: Array.from({ length: 40 }).map((_, i) => /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: {
         alignSelf: i % 2 === 0 ? "flex-end" : "flex-start",
         width: "60%",
-        height: 60,
+        height: 80,
+        borderRadius: 20,
         background: i % 2 === 0 ? "#3b82f6" : "rgba(255,255,255,0.1)",
-        borderRadius: 16,
-        opacity: 1 - ghostOpacity * (i % 3 === 0 ? 1 : 0)
-        // Some flicker
-      } }, i)) }),
+        opacity: 1
+      } }, i)) }) }),
       /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: {
         position: "absolute",
-        inset: 0,
-        background: "linear-gradient(to bottom, black, transparent)",
-        opacity: dimOpacity,
+        top: 60,
+        left: 0,
+        right: 0,
+        height: 500,
+        background: "linear-gradient(to bottom, rgba(0,0,0,1), transparent)",
+        opacity: fogOpacity,
         pointerEvents: "none"
       } }),
-      frame > 360 && /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: {
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: {
         position: "absolute",
-        top: 100,
-        width: "100%",
-        textAlign: "center",
-        color: "#fbbf24",
-        // Amber warning
+        top: "50%",
+        left: "50%",
+        transform: "translate(-50%, -50%)",
+        background: "rgba(239, 68, 68, 0.2)",
+        border: "1px solid rgba(239, 68, 68, 0.5)",
+        color: "#fca5a5",
+        padding: "16px 32px",
+        borderRadius: 12,
         fontWeight: 600,
-        fontSize: 24,
-        opacity: (0,esm.interpolate)(frame, [360, 380], [0, 1])
-      }, children: "\u26A0 Context Limit Reached" })
+        opacity: (0,esm.interpolate)(frame, [350, 380], [0, 1]),
+        backdropFilter: "blur(10px)",
+        scale: (0,esm.spring)({ frame: frame - 350, fps })
+      }, children: "Context Window Exceeded" })
     ] }) })
   ] });
 };
@@ -209,28 +240,78 @@ const Scene2 = () => {
 const Scene3 = () => {
   const frame = (0,esm.useCurrentFrame)();
   const { fps } = (0,esm.useVideoConfig)();
-  const splitProgress = (0,esm.spring)({ frame, fps, config: { damping: 20 } });
-  const imgScale = (0,esm.spring)({ frame: frame - 90, fps, config: { stiffness: 200 } });
-  const confusionOpacity = (0,esm.interpolate)(frame, [150, 180], [0, 1]);
+  const promptAppear = (0,esm.spring)({ frame: frame - 20, fps, config: { damping: 15 } });
+  const lineProgress = (0,esm.interpolate)(frame, [60, 120], [0, 100], { extrapolateRight: "clamp" });
+  const resultAppear = (0,esm.spring)({ frame: frame - 150, fps, config: { stiffness: 200, damping: 10 } });
   return /* @__PURE__ */ (0,jsx_runtime.jsxs)(esm.AbsoluteFill, { style: { fontFamily: "'Inter', sans-serif" }, children: [
     /* @__PURE__ */ (0,jsx_runtime.jsx)(NoiseBackground, {}),
-    /* @__PURE__ */ (0,jsx_runtime.jsxs)(esm.AbsoluteFill, { style: { display: "flex", flexDirection: "row" }, children: [
-      /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: { flex: 1, borderRight: "1px solid rgba(255,255,255,0.1)", display: "flex", alignItems: "center", justifyContent: "center", position: "relative" }, children: /* @__PURE__ */ (0,jsx_runtime.jsxs)("div", { style: { transform: `scale(${imgScale})`, width: 300, height: 300, borderRadius: 20, overflow: "hidden", border: "2px solid rgba(255,255,255,0.2)" }, children: [
-        /* @__PURE__ */ (0,jsx_runtime.jsx)(esm.Img, { src: (0,esm.staticFile)("model.png"), style: { width: "100%", height: "100%", objectFit: "cover" } }),
-        /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: { position: "absolute", bottom: 10, left: 10, background: "rgba(0,0,0,0.7)", color: "white", padding: "4px 8px", borderRadius: 4 }, children: "Run #1" })
-      ] }) }),
-      /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: { flex: 1, display: "flex", alignItems: "center", justifyContent: "center", position: "relative" }, children: /* @__PURE__ */ (0,jsx_runtime.jsxs)("div", { style: { transform: `scale(${imgScale})`, width: 300, height: 300, borderRadius: 20, overflow: "hidden", border: "2px solid rgba(255,255,255,0.2)" }, children: [
-        /* @__PURE__ */ (0,jsx_runtime.jsx)(esm.Img, { src: (0,esm.staticFile)("cat.jpg"), style: { width: "100%", height: "100%", objectFit: "cover" } }),
-        /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: { position: "absolute", bottom: 10, left: 10, background: "rgba(0,0,0,0.7)", color: "white", padding: "4px 8px", borderRadius: 4 }, children: "Run #2" })
-      ] }) }),
-      confusionOpacity > 0 && /* @__PURE__ */ (0,jsx_runtime.jsxs)(esm.AbsoluteFill, { style: { display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none", opacity: confusionOpacity }, children: [
-        /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: { fontSize: 100, fontWeight: 700, color: "rgba(255,255,255,0.2)" }, children: "?" }),
-        /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: { position: "absolute", top: "30%", left: "40%", fontSize: 60, opacity: 0.5 }, children: "?" }),
-        /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: { position: "absolute", bottom: "30%", right: "40%", fontSize: 60, opacity: 0.5 }, children: "?" })
-      ] })
+    /* @__PURE__ */ (0,jsx_runtime.jsxs)(esm.AbsoluteFill, { style: { display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }, children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsxs)("div", { style: { display: "flex", gap: 100, marginBottom: 50, opacity: promptAppear }, children: [
+        /* @__PURE__ */ (0,jsx_runtime.jsx)(PromptBox, { text: "Enter prompt..." }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)(PromptBox, { text: "Enter prompt..." })
+      ] }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: {
+        width: 200,
+        height: 200,
+        background: "black",
+        border: "2px solid rgba(255,255,255,0.2)",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        borderRadius: 16,
+        position: "relative",
+        zIndex: 10
+      }, children: /* @__PURE__ */ (0,jsx_runtime.jsx)("span", { style: { color: "white", fontSize: 40 }, children: "?" }) }),
+      /* @__PURE__ */ (0,jsx_runtime.jsxs)("svg", { style: { position: "absolute", inset: 0, overflow: "visible", zIndex: 1 }, children: [
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("line", { x1: "860", y1: "380", x2: "960", y2: "440", stroke: "rgba(255,255,255,0.3)", strokeWidth: 2, strokeDasharray: "100", strokeDashoffset: 100 - lineProgress }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("line", { x1: "1060", y1: "380", x2: "960", y2: "440", stroke: "rgba(255,255,255,0.3)", strokeWidth: 2, strokeDasharray: "100", strokeDashoffset: 100 - lineProgress })
+      ] }),
+      /* @__PURE__ */ (0,jsx_runtime.jsxs)("div", { style: { display: "flex", gap: 200, marginTop: 50 }, children: [
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: { transform: `scale(${resultAppear})` }, children: /* @__PURE__ */ (0,jsx_runtime.jsx)(ResultImage, { src: "model.png", label: "Result A" }) }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: { transform: `scale(${resultAppear})` }, children: /* @__PURE__ */ (0,jsx_runtime.jsx)(ResultImage, { src: "cat.jpg", label: "Result B" }) })
+      ] }),
+      frame > 180 && /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: {
+        position: "absolute",
+        bottom: 100,
+        color: "#fca5a5",
+        fontSize: 48,
+        fontWeight: 600,
+        opacity: (0,esm.interpolate)(frame, [180, 200], [0, 1])
+      }, children: "Inconsistent Output" })
     ] })
   ] });
 };
+const PromptBox = ({ text }) => /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: {
+  width: 200,
+  height: 60,
+  background: "rgba(255,255,255,0.1)",
+  borderRadius: 8,
+  display: "flex",
+  alignItems: "center",
+  padding: "0 16px",
+  color: "rgba(255,255,255,0.7)",
+  fontSize: 14
+}, children: text });
+const ResultImage = ({ src, label }) => /* @__PURE__ */ (0,jsx_runtime.jsxs)("div", { style: {
+  width: 200,
+  height: 200,
+  borderRadius: 12,
+  overflow: "hidden",
+  position: "relative",
+  border: "1px solid rgba(255,255,255,0.2)"
+}, children: [
+  /* @__PURE__ */ (0,jsx_runtime.jsx)(esm.Img, { src: (0,esm.staticFile)(src), style: { width: "100%", height: "100%", objectFit: "cover" } }),
+  /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: {
+    position: "absolute",
+    bottom: 10,
+    left: 10,
+    background: "rgba(0,0,0,0.6)",
+    padding: "4px 8px",
+    borderRadius: 4,
+    fontSize: 12,
+    color: "white"
+  }, children: label })
+] });
 
 ;// ./src/scenes/Scene4.tsx
 
@@ -240,26 +321,53 @@ const Scene3 = () => {
 const Scene4 = () => {
   const frame = (0,esm.useCurrentFrame)();
   const { fps } = (0,esm.useVideoConfig)();
-  const text1 = (0,esm.spring)({ frame, fps, config: { stiffness: 200 } });
-  const text2 = (0,esm.spring)({ frame: frame - 30, fps, config: { stiffness: 200 } });
-  const text3 = (0,esm.spring)({ frame: frame - 60, fps, config: { stiffness: 200 } });
-  const limitScale = (0,esm.spring)({ frame: frame - 90, fps, config: { damping: 12 } });
-  const limitOpacity = (0,esm.interpolate)(frame, [90, 100], [0, 1]);
+  const title1Scale = (0,esm.spring)({ frame: frame - 10, fps, config: { stiffness: 200 } });
+  const title2Scale = (0,esm.spring)({ frame: frame - 40, fps, config: { stiffness: 200 } });
+  const title3Scale = (0,esm.spring)({ frame: frame - 70, fps, config: { stiffness: 200 } });
+  const finalTitleOpacity = (0,esm.interpolate)(frame, [100, 120], [0, 1]);
+  const finalTitleScale = (0,esm.spring)({ frame: frame - 100, fps, config: { damping: 12 } });
   return /* @__PURE__ */ (0,jsx_runtime.jsxs)(esm.AbsoluteFill, { style: { fontFamily: "'Inter', sans-serif" }, children: [
     /* @__PURE__ */ (0,jsx_runtime.jsx)(NoiseBackground, {}),
-    /* @__PURE__ */ (0,jsx_runtime.jsx)(esm.AbsoluteFill, { style: { display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 20 }, children: frame < 90 ? /* @__PURE__ */ (0,jsx_runtime.jsxs)(jsx_runtime.Fragment, { children: [
-      /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: { fontSize: 60, fontWeight: 700, color: "white", opacity: (0,esm.interpolate)(frame, [0, 10], [0, 1]), transform: `scale(${text1})` }, children: "Hard to control." }),
-      /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: { fontSize: 60, fontWeight: 700, color: "white", opacity: (0,esm.interpolate)(frame, [30, 40], [0, 1]), transform: `scale(${text2})` }, children: "Hard to repeat." }),
-      /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: { fontSize: 60, fontWeight: 700, color: "white", opacity: (0,esm.interpolate)(frame, [60, 70], [0, 1]), transform: `scale(${text3})` }, children: "Hard to scale." })
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(esm.AbsoluteFill, { style: {
+      display: "flex",
+      flexDirection: "column",
+      justifyContent: "center",
+      alignItems: "center",
+      gap: 40
+    }, children: frame < 100 ? /* @__PURE__ */ (0,jsx_runtime.jsxs)(jsx_runtime.Fragment, { children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: {
+        fontSize: 80,
+        fontWeight: 700,
+        color: "white",
+        opacity: (0,esm.interpolate)(frame, [10, 20], [0, 1]),
+        transform: `scale(${title1Scale})`
+      }, children: "Hard to control." }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: {
+        fontSize: 80,
+        fontWeight: 700,
+        color: "white",
+        opacity: (0,esm.interpolate)(frame, [40, 50], [0, 1]),
+        transform: `scale(${title2Scale})`
+      }, children: "Hard to repeat." }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: {
+        fontSize: 80,
+        fontWeight: 700,
+        color: "white",
+        opacity: (0,esm.interpolate)(frame, [70, 80], [0, 1]),
+        transform: `scale(${title3Scale})`
+      }, children: "Hard to scale." })
     ] }) : /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: {
-      fontSize: 100,
+      fontSize: 120,
       fontWeight: 900,
       color: "#ef4444",
       textTransform: "uppercase",
-      opacity: limitOpacity,
-      transform: `scale(${limitScale})`,
-      textShadow: "0 0 40px rgba(239, 68, 68, 0.5)"
-    }, children: "The Limitation" }) })
+      letterSpacing: -4,
+      textAlign: "center",
+      lineHeight: 1,
+      opacity: finalTitleOpacity,
+      transform: `scale(${finalTitleScale})`,
+      textShadow: "0 0 50px rgba(239, 68, 68, 0.4)"
+    }, children: "THE LIMITATION" }) })
   ] });
 };
 
@@ -271,30 +379,43 @@ const Scene4 = () => {
 const Scene5 = () => {
   const frame = (0,esm.useCurrentFrame)();
   const { fps } = (0,esm.useVideoConfig)();
-  const opacity = (0,esm.interpolate)(frame, [10, 30], [0, 1]);
-  const scale = (0,esm.spring)({ frame: frame - 10, fps, config: { damping: 20 } });
-  const gradient = `linear-gradient(45deg, #60a5fa, #3b82f6)`;
+  const opacity = (0,esm.interpolate)(frame, [0, 20], [0, 1]);
+  const scale = (0,esm.spring)({ frame, fps, config: { damping: 20 } });
+  const glowScale = 1 + Math.sin(frame * 0.05) * 0.1;
   return /* @__PURE__ */ (0,jsx_runtime.jsxs)(esm.AbsoluteFill, { style: { fontFamily: "'Inter', sans-serif" }, children: [
     /* @__PURE__ */ (0,jsx_runtime.jsx)(NoiseBackground, {}),
-    /* @__PURE__ */ (0,jsx_runtime.jsxs)(esm.AbsoluteFill, { style: { display: "flex", alignItems: "center", justifyContent: "center", flexDirection: "column" }, children: [
-      /* @__PURE__ */ (0,jsx_runtime.jsx)("h1", { style: {
+    /* @__PURE__ */ (0,jsx_runtime.jsxs)(esm.AbsoluteFill, { style: {
+      display: "flex",
+      justifyContent: "center",
+      alignItems: "center",
+      flexDirection: "column"
+    }, children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: {
+        position: "absolute",
+        width: 600,
+        height: 600,
+        background: "radial-gradient(circle, rgba(59, 130, 246, 0.2) 0%, transparent 70%)",
+        filter: "blur(80px)",
+        transform: `scale(${glowScale})`
+      } }),
+      /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: {
         fontSize: 100,
         fontWeight: 700,
-        marginBottom: 20,
+        color: "white",
+        letterSpacing: -2,
         opacity,
         transform: `scale(${scale})`,
-        background: gradient,
-        WebkitBackgroundClip: "text",
-        WebkitTextFillColor: "transparent",
-        letterSpacing: -2
+        textShadow: "0 0 40px rgba(59, 130, 246, 0.5)"
       }, children: "OpenCanvas" }),
       /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: {
+        marginTop: 20,
         fontSize: 32,
         fontWeight: 300,
-        color: "rgba(255,255,255,0.8)",
-        opacity: (0,esm.interpolate)(frame, [60, 80], [0, 1]),
-        transform: `translateY(${(0,esm.spring)({ frame: frame - 60, fps }) * 10}px)`
-      }, children: "Approaches this differently." })
+        color: "rgba(255,255,255,0.6)",
+        opacity: (0,esm.interpolate)(frame, [20, 40], [0, 1]),
+        // Faster fade in
+        transform: `translateY(${(0,esm.spring)({ frame: frame - 20, fps }) * 10}px)`
+      }, children: "Approaches differently." })
     ] })
   ] });
 };
@@ -307,9 +428,8 @@ const Scene5 = () => {
 const Scene6 = () => {
   const frame = (0,esm.useCurrentFrame)();
   const { fps } = (0,esm.useVideoConfig)();
-  const gridOpacity = (0,esm.interpolate)(frame, [60, 80], [0, 0.3]);
-  const canvasScale = (0,esm.spring)({ frame: frame - 90, fps, config: { stiffness: 100 } });
-  const textOpacity = (0,esm.interpolate)(frame, [60, 80], [0, 1]);
+  const gridOpacity = (0,esm.interpolate)(frame, [0, 30], [0, 0.4]);
+  const nodeScale = (0,esm.spring)({ frame: frame - 30, fps, config: { stiffness: 120 } });
   return /* @__PURE__ */ (0,jsx_runtime.jsxs)(esm.AbsoluteFill, { style: { fontFamily: "'Inter', sans-serif" }, children: [
     /* @__PURE__ */ (0,jsx_runtime.jsx)(NoiseBackground, {}),
     /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: {
@@ -317,30 +437,31 @@ const Scene6 = () => {
       inset: 0,
       backgroundImage: "radial-gradient(circle, rgba(255,255,255,0.15) 1px, transparent 1px)",
       backgroundSize: "40px 40px",
-      opacity: gridOpacity,
-      transform: `scale(${(0,esm.interpolate)(frame, [60, 180], [1.2, 1])})`
+      opacity: gridOpacity
     } }),
-    /* @__PURE__ */ (0,jsx_runtime.jsxs)(esm.AbsoluteFill, { style: { display: "flex", alignItems: "center", justifyContent: "center", flexDirection: "column" }, children: [
-      /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: {
-        width: 800,
-        height: 500,
-        border: "2px solid rgba(59, 130, 246, 0.5)",
-        borderRadius: 20,
-        background: "rgba(0,0,0,0.5)",
-        backdropFilter: "blur(10px)",
+    /* @__PURE__ */ (0,jsx_runtime.jsxs)(esm.AbsoluteFill, { style: { display: "flex", alignItems: "center", justifyContent: "center" }, children: [
+      /* @__PURE__ */ (0,jsx_runtime.jsxs)("div", { style: {
+        width: 300,
+        height: 400,
+        background: "#1a1a1a",
+        borderRadius: 16,
+        border: "2px solid #3b82f6",
         display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        transform: `scale(${canvasScale})`,
-        opacity: (0,esm.interpolate)(frame, [90, 100], [0, 1]),
-        boxShadow: "0 0 100px rgba(59, 130, 246, 0.2)",
-        marginBottom: 40
-      }, children: /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: { color: "#3b82f6", fontSize: 24, fontWeight: 600 }, children: "Infinite Canvas" }) }),
+        flexDirection: "column",
+        overflow: "hidden",
+        transform: `scale(${nodeScale})`,
+        boxShadow: "0 20px 60px rgba(0,0,0,0.5)"
+      }, children: [
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: { height: 40, background: "#3b82f6", display: "flex", alignItems: "center", padding: "0 16px", color: "white", fontWeight: 600 }, children: "Assets" }),
+        /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: { flex: 1, padding: 16, display: "flex", flexDirection: "column", gap: 16 }, children: /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: { flex: 1, borderRadius: 8, overflow: "hidden" }, children: /* @__PURE__ */ (0,jsx_runtime.jsx)(esm.Img, { src: (0,esm.staticFile)("model.png"), style: { width: "100%", height: "100%", objectFit: "cover" } }) }) })
+      ] }),
       /* @__PURE__ */ (0,jsx_runtime.jsx)("div", { style: {
+        position: "absolute",
+        bottom: 150,
         fontSize: 48,
         fontWeight: 600,
         color: "white",
-        opacity: textOpacity
+        opacity: (0,esm.interpolate)(frame, [60, 80], [0, 1])
       }, children: "Design Visually" })
     ] })
   ] });
@@ -357,13 +478,10 @@ const Scene7 = () => {
   const frame = (0,esm.useCurrentFrame)();
   const { fps } = (0,esm.useVideoConfig)();
   const nodesAppear = (0,esm.spring)({ frame: frame - 10, fps, config: { damping: 15 } });
-  const highlightInput = (0,esm.interpolate)(frame, [120, 135, 150], [0, 1, 0]);
-  const highlightProcess = (0,esm.interpolate)(frame, [150, 165, 180], [0, 1, 0]);
-  const highlightOutput = (0,esm.interpolate)(frame, [210, 225, 240], [0, 1, 0]);
-  const packetActive = frame > 60;
+  const highlightInput = (0,esm.interpolate)(frame, [100, 120, 140], [0, 1, 0]);
+  const highlightProcess = (0,esm.interpolate)(frame, [150, 170, 190], [0, 1, 0]);
+  const highlightOutput = (0,esm.interpolate)(frame, [200, 220, 240], [0, 1, 0]);
   const packetProgress = frame % 60 / 60;
-  const containerScale = (0,esm.spring)({ frame: frame - 270, fps, config: { stiffness: 100 } });
-  const finalZoom = (0,esm.interpolate)(frame, [270, 330], [1, 0.9], { extrapolateLeft: "clamp" });
   return /* @__PURE__ */ (0,jsx_runtime.jsxs)(esm.AbsoluteFill, { style: { fontFamily: "'Inter', sans-serif" }, children: [
     /* @__PURE__ */ (0,jsx_runtime.jsx)(NoiseBackground, {}),
     /* @__PURE__ */ (0,jsx_runtime.jsxs)(esm.AbsoluteFill, { style: { display: "flex", alignItems: "center", justifyContent: "center" }, children: [
@@ -371,11 +489,11 @@ const Scene7 = () => {
         position: "relative",
         width: 1600,
         height: 800,
-        transform: `scale(${finalZoom})`
+        transform: `scale(${(0,esm.interpolate)(frame, [0, 200], [0.9, 1])})`
       }, children: [
         /* @__PURE__ */ (0,jsx_runtime.jsxs)("svg", { style: { position: "absolute", inset: 0, overflow: "visible" }, children: [
           /* @__PURE__ */ (0,jsx_runtime.jsx)("path", { d: "M 300 400 C 400 400, 400 400, 500 400", stroke: EDGE_COLOR, strokeWidth: 4, fill: "none", opacity: 0.5 }),
-          packetActive && /* @__PURE__ */ (0,jsx_runtime.jsx)("circle", { r: 6, fill: FLOW_COLOR, children: /* @__PURE__ */ (0,jsx_runtime.jsx)("animateMotion", { dur: "2s", repeatCount: "indefinite", path: "M 300 400 C 400 400, 400 400, 500 400" }) }),
+          packetProgress > 0 && /* @__PURE__ */ (0,jsx_runtime.jsx)("circle", { r: 6, fill: FLOW_COLOR, children: /* @__PURE__ */ (0,jsx_runtime.jsx)("animateMotion", { dur: "2s", repeatCount: "indefinite", path: "M 300 400 C 400 400, 400 400, 500 400" }) }),
           /* @__PURE__ */ (0,jsx_runtime.jsx)("path", { d: "M 800 400 C 900 400, 900 400, 1000 400", stroke: EDGE_COLOR, strokeWidth: 4, fill: "none", opacity: 0.5 }),
           /* @__PURE__ */ (0,jsx_runtime.jsx)("path", { d: "M 1200 400 C 1300 400, 1300 400, 1400 400", stroke: EDGE_COLOR, strokeWidth: 4, fill: "none", opacity: 0.5 })
         ] }),
@@ -389,10 +507,8 @@ const Scene7 = () => {
         bottom: 80,
         left: 0,
         right: 0,
-        textAlign: "center",
-        opacity: (0,esm.interpolate)(frame, [270, 290], [0, 1]),
-        transform: `translateY(${(0,esm.interpolate)(frame, [270, 290], [20, 0])}px)`
-      }, children: /* @__PURE__ */ (0,jsx_runtime.jsx)("h2", { style: { fontSize: 64, fontWeight: 700, color: "white", letterSpacing: -1 }, children: "Easier to manage." }) })
+        textAlign: "center"
+      }, children: /* @__PURE__ */ (0,jsx_runtime.jsx)("h2", { style: { fontSize: 48, fontWeight: 600, color: "white", opacity: (0,esm.interpolate)(frame, [250, 280], [0, 1]) }, children: "Easier to understand. Easier to manage." }) })
     ] })
   ] });
 };
@@ -406,7 +522,7 @@ const Node = ({ x, y, w, h, title, color, scale, highlight, image, icon, isVideo
   borderRadius: 12,
   border: `2px solid ${color}`,
   transform: `scale(${scale})`,
-  boxShadow: highlight > 0.1 ? `0 0 60px ${color}` : "none",
+  boxShadow: highlight > 0.1 ? `0 0 50px ${color}` : "none",
   zIndex: highlight > 0.1 ? 10 : 1,
   transition: "box-shadow 0.2s"
 }, children: [
@@ -433,7 +549,7 @@ const Node = ({ x, y, w, h, title, color, scale, highlight, image, icon, isVideo
 const Scene8 = () => {
   const frame = (0,esm.useCurrentFrame)();
   const logoOpacity = (0,esm.interpolate)(frame, [0, 20], [0, 1]);
-  const fadeOut = (0,esm.interpolate)(frame, [60, 90], [0, 1]);
+  const fadeOut = (0,esm.interpolate)(frame, [60, 80], [0, 1]);
   return /* @__PURE__ */ (0,jsx_runtime.jsxs)(esm.AbsoluteFill, { style: { fontFamily: "'Inter', sans-serif" }, children: [
     /* @__PURE__ */ (0,jsx_runtime.jsx)(NoiseBackground, {}),
     /* @__PURE__ */ (0,jsx_runtime.jsx)(esm.AbsoluteFill, { style: {
@@ -482,14 +598,14 @@ const LaunchVideo = () => {
         startFrom: 1
       }
     ),
-    /* @__PURE__ */ (0,jsx_runtime.jsx)(esm.Sequence, { from: 0, durationInFrames: 450, children: /* @__PURE__ */ (0,jsx_runtime.jsx)(Scene1, {}) }),
-    /* @__PURE__ */ (0,jsx_runtime.jsx)(esm.Sequence, { from: 450, durationInFrames: 450, children: /* @__PURE__ */ (0,jsx_runtime.jsx)(Scene2, {}) }),
-    /* @__PURE__ */ (0,jsx_runtime.jsx)(esm.Sequence, { from: 900, durationInFrames: 240, children: /* @__PURE__ */ (0,jsx_runtime.jsx)(Scene3, {}) }),
-    /* @__PURE__ */ (0,jsx_runtime.jsx)(esm.Sequence, { from: 1140, durationInFrames: 240, children: /* @__PURE__ */ (0,jsx_runtime.jsx)(Scene4, {}) }),
-    /* @__PURE__ */ (0,jsx_runtime.jsx)(esm.Sequence, { from: 1380, durationInFrames: 180, children: /* @__PURE__ */ (0,jsx_runtime.jsx)(Scene5, {}) }),
-    /* @__PURE__ */ (0,jsx_runtime.jsx)(esm.Sequence, { from: 1560, durationInFrames: 180, children: /* @__PURE__ */ (0,jsx_runtime.jsx)(Scene6, {}) }),
-    /* @__PURE__ */ (0,jsx_runtime.jsx)(esm.Sequence, { from: 1740, durationInFrames: 330, children: /* @__PURE__ */ (0,jsx_runtime.jsx)(Scene7, {}) }),
-    /* @__PURE__ */ (0,jsx_runtime.jsx)(esm.Sequence, { from: 2070, durationInFrames: 90, children: /* @__PURE__ */ (0,jsx_runtime.jsx)(Scene8, {}) })
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(esm.Sequence, { from: 0, durationInFrames: 360, children: /* @__PURE__ */ (0,jsx_runtime.jsx)(Scene1, {}) }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(esm.Sequence, { from: 360, durationInFrames: 450, children: /* @__PURE__ */ (0,jsx_runtime.jsx)(Scene2, {}) }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(esm.Sequence, { from: 810, durationInFrames: 270, children: /* @__PURE__ */ (0,jsx_runtime.jsx)(Scene3, {}) }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(esm.Sequence, { from: 1080, durationInFrames: 210, children: /* @__PURE__ */ (0,jsx_runtime.jsx)(Scene4, {}) }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(esm.Sequence, { from: 1290, durationInFrames: 90, children: /* @__PURE__ */ (0,jsx_runtime.jsx)(Scene5, {}) }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(esm.Sequence, { from: 1380, durationInFrames: 150, children: /* @__PURE__ */ (0,jsx_runtime.jsx)(Scene6, {}) }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(esm.Sequence, { from: 1530, durationInFrames: 390, children: /* @__PURE__ */ (0,jsx_runtime.jsx)(Scene7, {}) }),
+    /* @__PURE__ */ (0,jsx_runtime.jsx)(esm.Sequence, { from: 1920, durationInFrames: 80, children: /* @__PURE__ */ (0,jsx_runtime.jsx)(Scene8, {}) })
   ] });
 };
 
@@ -505,7 +621,7 @@ const RemotionRoot = () => {
     {
       id: "LaunchVideo",
       component: LaunchVideo,
-      durationInFrames: 2160,
+      durationInFrames: 2e3,
       fps: 30,
       width: 1920,
       height: 1080
