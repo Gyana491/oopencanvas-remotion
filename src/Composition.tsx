@@ -69,30 +69,33 @@ const bgMusicVolume = (frame: number): number => {
     return 0.06;
   }
 
-  // ── Scene 10: Bridge (1936–1980) ★ ── "roll the intro" → voice stops, music fills gap
-  if (frame < 1980) {
-    return interpolate(frame, [1936, 1960, 1980], [0.06, 0.18, 0.16], {
-      extrapolateRight: "clamp",
-    });
+  // ── Scene 10: Roll Intro + premium logo reveal (1936–2010) ★ breathing room before Part 2
+  if (frame < 2010) {
+    return interpolate(
+      frame,
+      [1936, 1960, 1990, 2010],
+      [0.06, 0.18, 0.16, 0.12],
+      { extrapolateRight: "clamp" },
+    );
   }
 
-  // ── Scene 11: generate_buttons.mp4 plays raw (1980–2057) ──
+  // ── Scene 11: generate_buttons.mp4 plays raw (2010–2087) ──
   //    No voice overlay during video — music can breathe more
-  if (frame < 2057) {
-    return interpolate(frame, [1980, 2010, 2057], [0.16, 0.12, 0.06], {
+  if (frame < 2087) {
+    return interpolate(frame, [2010, 2040, 2087], [0.12, 0.12, 0.06], {
       extrapolateRight: "clamp",
     });
   }
 
-  // ── Scene 11 remainder + transition (2057–2191) ── voice returns
-  if (frame < 2191) {
+  // ── Scene 11 remainder + transition (2087–2221) ── voice returns
+  if (frame < 2221) {
     return 0.05;
   }
 
-  // ── Part 2: Brand showcase scenes (2191–3018) ──
+  // ── Part 2: Brand showcase scenes (2221–3048) ──
   //    Subtle pulse at each scene transition
-  if (frame < 3018) {
-    const beats = [2191, 2352, 2548, 2754];
+  if (frame < 3048) {
+    const beats = [2221, 2382, 2578, 2784];
     for (const t of beats) {
       if (frame >= t - 6 && frame <= t + 14) {
         return interpolate(frame, [t - 6, t, t + 14], [0.05, 0.10, 0.05], {
@@ -104,10 +107,10 @@ const bgMusicVolume = (frame: number): number => {
     return 0.05;
   }
 
-  // ── Scene 16: Finale ★★ (3018–3150) ── climax → resolve → silence
+  // ── Scene 16: Finale ★★ (3048–3180) ── climax → resolve → silence
   return interpolate(
     frame,
-    [3018, 3055, 3100, 3130, 3150],
+    [3048, 3085, 3130, 3160, 3180],
     [0.05, 0.18, 0.18, 0.08, 0],
     { extrapolateRight: "clamp" },
   );
@@ -177,7 +180,7 @@ const voice1Volume = (frame: number): number => {
 };
 
 const voice2Volume = (frame: number): number => {
-  // frame here is global, Audio 2 starts at frame 1980
+  // frame here is global, Audio 2 starts at frame 2010 (after 1s breathing room)
   // Remotion's volume callback gets the frame of the Audio component
   // which starts from 0 within its Sequence. So this function
   // receives the local frame of Audio 2.
@@ -233,12 +236,13 @@ const voice2Volume = (frame: number): number => {
 };
 
 /**
- * Total: 3150 frames = 105 seconds at 30fps
+ * Total: 3180 frames = 106 seconds at 30fps
  *
  * Audio 1: 0-66s   (frames 0-1980)
- * Audio 2: 66-104s (frames 1980-3130, buffer to 3150)
+ * BREATHING: 66-67s (frames 1980-2010, logo showcase with 1 second pause)
+ * Audio 2: 67-105s (frames 2010-3160, buffer to 3180)
  *
- * Audio 1 plays first, Audio 2 starts immediately after at frame 1980.
+ * Audio 1 plays first, 1 second breathing room, Audio 2 starts at frame 2010.
  *
  * PART 1 — Problem Statement → Solution (synced to audio-1.txt SRT)
  *   Scene  1:  0-206     "Today's AI Tools" (TEXT / IMAGES / VIDEOS + chat box)
@@ -250,15 +254,15 @@ const voice2Volume = (frame: number): number => {
  *   Scene  7:  1303-1518 "OpenCanvas Reveal" (logo + design visually)
  *   Scene  8:  1518-1705 "The Visual Canvas" (blocks + edges + data flow)
  *   Scene  9:  1705-1936 "Clear Pipeline" (Input→Generate→Process→Output)
- *   Scene 10:  1936-1980 "Roll Intro" (bridge fade to black)
+ *   Scene 10:  1936-2010 "Roll Intro" (premium logo reveal + 1s breathing room)
  *
  * PART 2 — Brand Intro (synced to audio-2.srt, animation videos full-screen)
- *   Scene 11:  1980-2191 "One Click → Control" (magic glitch + 3 videos)
- *   Scene 12:  2191-2352 "Visual Platform" (node_flow.mp4 full-screen)
- *   Scene 13:  2352-2548 "Beautiful Process" (tryon images + coexist)
- *   Scene 14:  2548-2754 "Your Space" (generate_buttons.mp4 + zoom-out)
- *   Scene 15:  2754-3018 "Iterate, Share & Systems" (gallery + system diagram)
- *   Scene 16:  3018-3150 "This is OpenCanvas" (finale + logo + waitlist)
+ *   Scene 11:  2010-2221 "One Click → Control" (magic glitch + 3 videos)
+ *   Scene 12:  2221-2382 "Visual Platform" (node_flow.mp4 full-screen)
+ *   Scene 13:  2382-2578 "Beautiful Process" (tryon images + coexist)
+ *   Scene 14:  2578-2784 "Your Space" (generate_buttons.mp4 + zoom-out)
+ *   Scene 15:  2784-3048 "Iterate, Share & Systems" (gallery + system diagram)
+ *   Scene 16:  3048-3180 "This is OpenCanvas" (finale + logo + waitlist)
  */
 
 export const LaunchVideo: React.FC = () => {
@@ -270,8 +274,8 @@ export const LaunchVideo: React.FC = () => {
       {/* Audio 1 — plays from the start, boosted & shaped */}
       <Audio src={staticFile("audio-1-enhanced.mp3")} startFrom={1} volume={voice1Volume} />
 
-      {/* Audio 2 — starts right after Audio 1 at frame 1980, boosted & shaped */}
-      <Sequence from={1980}>
+      {/* Audio 2 — starts after 1s breathing room at frame 2010, boosted & shaped */}
+      <Sequence from={2010}>
         <Audio src={staticFile("audio-2-enhanced.mp3")} volume={voice2Volume} />
       </Sequence>
 
@@ -279,7 +283,7 @@ export const LaunchVideo: React.FC = () => {
       <Audio
         src={staticFile("background music.mp3")}
         volume={bgMusicVolume}
-        endAt={3150}
+        endAt={3180}
       />
 
 
@@ -330,8 +334,8 @@ export const LaunchVideo: React.FC = () => {
         <Scene9 />
       </Sequence>
 
-      {/* Scene 10: Roll Intro / bridge (64.5-66.0s) */}
-      <Sequence from={1936} durationInFrames={44}>
+      {/* Scene 10: Roll Intro / premium logo reveal (64.5-67.0s) */}
+      <Sequence from={1936} durationInFrames={74}>
         <Scene10 />
       </Sequence>
 
@@ -339,32 +343,32 @@ export const LaunchVideo: React.FC = () => {
       {/* ═══════════════ PART 2 — BRAND INTRO ═══════════════ */}
 
       {/* Scene 11: One Click → Control (0-7.0s audio2) */}
-      <Sequence from={1980} durationInFrames={211}>
+      <Sequence from={2010} durationInFrames={211}>
         <Scene11 />
       </Sequence>
 
       {/* Scene 12: Visual Platform (7.0-12.4s audio2) */}
-      <Sequence from={2191} durationInFrames={161}>
+      <Sequence from={2221} durationInFrames={161}>
         <Scene12 />
       </Sequence>
 
       {/* Scene 13: Beautiful Process (12.4-18.9s audio2) */}
-      <Sequence from={2352} durationInFrames={196}>
+      <Sequence from={2382} durationInFrames={196}>
         <Scene13 />
       </Sequence>
 
       {/* Scene 14: Your Space (18.9-25.8s audio2) */}
-      <Sequence from={2548} durationInFrames={206}>
+      <Sequence from={2578} durationInFrames={206}>
         <Scene14 />
       </Sequence>
 
       {/* Scene 15: Iterate, Share & Systems (25.8-34.6s audio2) */}
-      <Sequence from={2754} durationInFrames={264}>
+      <Sequence from={2784} durationInFrames={264}>
         <Scene15 />
       </Sequence>
 
       {/* Scene 16: This is OpenCanvas — Finale (34.6-38.3s+ audio2) */}
-      <Sequence from={3018} durationInFrames={132}>
+      <Sequence from={3048} durationInFrames={132}>
         <Scene16 />
       </Sequence>
 
