@@ -73,13 +73,13 @@ export const Scene3: React.FC = () => {
         if (id === "chat") {
             return (
                 <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
-                    <Img src={staticFile("man-with-cat/man.png")} style={{ width: 100, height: 80, objectFit: "cover", borderRadius: 8 }} />
+                    <Img src={staticFile("man-with-cat/man.png")} style={{ width: 100, height: 80, objectFit: "contain", background: "rgba(0,0,0,0.3)", borderRadius: 8 }} />
                     <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
                         <div style={{ padding: "6px 12px", borderRadius: 8, background: "rgba(59,130,246,0.15)", color: "#93c5fd", fontSize: 11 }}>
                             "Generate a man walking with his cat..."
                         </div>
                         <div style={{ display: "flex", gap: 6, alignItems: "center" }}>
-                            <Img src={staticFile("man-with-cat/cat.jpg")} style={{ width: 40, height: 30, objectFit: "cover", borderRadius: 4 }} />
+                            <Img src={staticFile("man-with-cat/cat.jpg")} style={{ width: 40, height: 30, objectFit: "contain", background: "rgba(0,0,0,0.3)", borderRadius: 4 }} />
                             <span style={{ fontSize: 10, color: "rgba(255,255,255,0.2)" }}>+ reference image</span>
                         </div>
                         <div style={{ fontSize: 10, color: "rgba(255,255,255,0.2)" }}>3 iterations • Context limited</div>
@@ -96,7 +96,7 @@ export const Scene3: React.FC = () => {
                         { src: "tryon/the glass.png", label: "Glass" },
                     ].map((item) => (
                         <div key={item.label} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 4 }}>
-                            <Img src={staticFile(item.src)} style={{ width: 70, height: 70, objectFit: "cover", borderRadius: 6 }} />
+                            <Img src={staticFile(item.src)} style={{ width: 70, height: 70, objectFit: "contain", background: "rgba(0,0,0,0.3)", borderRadius: 6 }} />
                             <span style={{ fontSize: 9, color: "rgba(255,255,255,0.3)" }}>{item.label}</span>
                         </div>
                     ))}
@@ -114,9 +114,9 @@ export const Scene3: React.FC = () => {
             return (
                 <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                     <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
-                        <Img src={staticFile("chair with table/chair input.png")} style={{ width: 65, height: 50, objectFit: "cover", borderRadius: 6 }} />
+                        <Img src={staticFile("chair with table/chair input.png")} style={{ width: 65, height: 50, objectFit: "contain", background: "rgba(0,0,0,0.3)", borderRadius: 6 }} />
                         <span style={{ color: "rgba(255,255,255,0.15)", fontSize: 16 }}>+</span>
-                        <Img src={staticFile("chair with table/table input.png")} style={{ width: 65, height: 50, objectFit: "cover", borderRadius: 6 }} />
+                        <Img src={staticFile("chair with table/table input.png")} style={{ width: 65, height: 50, objectFit: "contain", background: "rgba(0,0,0,0.3)", borderRadius: 6 }} />
                     </div>
                     <div style={{ padding: "6px 12px", borderRadius: 8, background: "rgba(139,92,246,0.1)", color: "#c4b5fd", fontSize: 11 }}>
                         "Combine into a video..."
@@ -131,7 +131,7 @@ export const Scene3: React.FC = () => {
         return (
             <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                 <div style={{ width: "100%", height: 90, background: "rgba(255,255,255,0.03)", borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center" }}>
-                    <Img src={staticFile("man-with-cat/nanobanana output man with cat.jpeg")} style={{ width: "90%", height: "80%", objectFit: "cover", borderRadius: 6 }} />
+                    <Img src={staticFile("man-with-cat/nanobanana output man with cat.jpeg")} style={{ width: "90%", height: "80%", objectFit: "contain", background: "rgba(0,0,0,0.3)", borderRadius: 6 }} />
                 </div>
                 <div style={{ fontSize: 10, color: "rgba(255,255,255,0.2)" }}>Manual crop & re-upload…</div>
             </div>
@@ -148,7 +148,7 @@ export const Scene3: React.FC = () => {
                 <AbsoluteFill style={{ display: "flex", alignItems: "center", justifyContent: "center", opacity: simpleOp }}>
                     <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 20, transform: `scale(${simpleScale})` }}>
                         <div style={{ display: "flex", gap: 16, alignItems: "center" }}>
-                            <Img src={staticFile("man-with-cat/man.png")} style={{ width: 120, height: 120, objectFit: "cover", borderRadius: 16, border: "2px solid rgba(16,185,129,0.4)" }} />
+                            <Img src={staticFile("man-with-cat/man.png")} style={{ width: 120, height: 120, objectFit: "contain", background: "rgba(0,0,0,0.3)", borderRadius: 16, border: "2px solid rgba(16,185,129,0.4)" }} />
                             <div style={{ fontSize: 36, color: "rgba(255,255,255,0.2)" }}>→</div>
                             <div style={{
                                 width: 80, height: 80, borderRadius: "50%",

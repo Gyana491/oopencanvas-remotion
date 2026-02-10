@@ -8,7 +8,6 @@ import {
     staticFile,
     Sequence,
     Video,
-    random,
 } from "remotion";
 import { NoiseBackground } from "../components/NoiseBackground";
 
@@ -31,83 +30,33 @@ export const Scene11: React.FC = () => {
     const { fps } = useVideoConfig();
 
     /* ── Phase detection ── */
-    const isOneClick = frame < 16;
-    const isMagic = frame >= 16 && frame < 77;
     const isTransition = frame >= 77 && frame < 120;
     const isProcess = frame >= 120 && frame < 150;
     const isIterations = frame >= 150 && frame < 180;
     const isControl = frame >= 180;
 
-    /* glitch offset for magic phase */
-    const glitchX = isMagic ? (random(`gx${frame}`) * 24 - 12) : 0;
-    const glitchY = isMagic ? (random(`gy${frame}`) * 12 - 6) : 0;
-
     return (
         <AbsoluteFill style={{ fontFamily: "'Inter', sans-serif" }}>
             <NoiseBackground />
 
-            {/* ── ONE CLICK ── */}
-            {isOneClick && (
-                <AbsoluteFill
-                    style={{
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                    }}
-                >
-                    <div
-                        style={{
-                            fontSize: 120,
-                            fontWeight: 900,
-                            color: "white",
-                            transform: `scale(${spring({ frame, fps, config: { stiffness: 300, damping: 10 } })})`,
-                            textShadow: "0 0 60px rgba(255,255,255,0.3)",
-                        }}
-                    >
-                        ONE CLICK.
-                    </div>
-                </AbsoluteFill>
+            {/* ── generate_buttons.mp4 background for ONE CLICK + MAGIC ── */}
+            {frame < 77 && (
+                <Sequence from={0} durationInFrames={77}>
+                    <AbsoluteFill>
+                        <Video
+                            src={staticFile("animations/generate_buttons.mp4")}
+                            volume={0}
+                            style={{
+                                width: "100%",
+                                height: "100%",
+                                objectFit: "cover",
+                            }}
+                        />
+                    </AbsoluteFill>
+                </Sequence>
             )}
 
-            {/* ── MAGIC ── */}
-            {isMagic && (
-                <AbsoluteFill
-                    style={{
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        background: "#0a0a0a",
-                    }}
-                >
-                    <div
-                        style={{
-                            fontSize: 110,
-                            fontWeight: 900,
-                            color: "transparent",
-                            backgroundImage: "linear-gradient(135deg, #ff00cc, #3333ff, #00ffcc)",
-                            WebkitBackgroundClip: "text",
-                            transform: `translate(${glitchX}px, ${glitchY}px)`,
-                            textShadow: "0 0 30px rgba(255,0,204,0.4)",
-                            filter: `hue-rotate(${frame * 8}deg)`,
-                        }}
-                    >
-                        MAGIC ✨
-                    </div>
-                    <div
-                        style={{
-                            position: "absolute",
-                            bottom: 180,
-                            fontSize: 28,
-                            color: "rgba(255,255,255,0.4)",
-                            opacity: interpolate(frame, [40, 55], [0, 1], {
-                                extrapolateRight: "clamp",
-                            }),
-                        }}
-                    >
-                        Magic tools are everywhere…
-                    </div>
-                </AbsoluteFill>
-            )}
+
 
             {/* ── TRANSITION: "but in real life..." ── */}
             {isTransition && (

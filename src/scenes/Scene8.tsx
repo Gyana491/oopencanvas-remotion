@@ -178,7 +178,8 @@ export const Scene8: React.FC = () => {
                                             style={{
                                                 width: "100%",
                                                 height: node.h - 46,
-                                                objectFit: "cover",
+                                                objectFit: "contain",
+                                                background: "rgba(0,0,0,0.3)",
                                                 borderRadius: 6,
                                                 opacity: imgOp,
                                             }}

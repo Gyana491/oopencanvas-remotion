@@ -75,7 +75,7 @@ export const Scene2: React.FC = () => {
                         {frame >= 3 && (
                             <div style={{ alignSelf: "flex-start", maxWidth: "55%", opacity: msg1Scale, transform: `scale(${msg1Scale})` }}>
                                 <div style={{ padding: 8, borderRadius: "16px 16px 16px 4px", background: "rgba(255,255,255,0.06)" }}>
-                                    <Img src={staticFile("man-with-cat/man.png")} style={{ width: 240, height: 170, objectFit: "cover", borderRadius: 10 }} />
+                                    <Img src={staticFile("man-with-cat/man.png")} style={{ width: 240, height: 170, objectFit: "contain", background: "rgba(0,0,0,0.3)", borderRadius: 10 }} />
                                     <div style={{ padding: "6px 4px 2px", color: "rgba(255,255,255,0.35)", fontSize: 12 }}>Here's your portrait.</div>
                                 </div>
                             </div>
@@ -98,7 +98,7 @@ export const Scene2: React.FC = () => {
                         {frame >= 50 && (
                             <div style={{ alignSelf: "flex-start", maxWidth: "55%", opacity: msg3Scale, transform: `scale(${msg3Scale})` }}>
                                 <div style={{ padding: 8, borderRadius: "16px 16px 16px 4px", background: "rgba(255,255,255,0.06)" }}>
-                                    <Img src={staticFile("man-with-cat/nanobanana output man with cat.jpeg")} style={{ width: 240, height: 170, objectFit: "cover", borderRadius: 10 }} />
+                                    <Img src={staticFile("man-with-cat/nanobanana output man with cat.jpeg")} style={{ width: 240, height: 170, objectFit: "contain", background: "rgba(0,0,0,0.3)", borderRadius: 10 }} />
                                     <div style={{ padding: "6px 4px 2px", color: "rgba(255,255,255,0.35)", fontSize: 12 }}>Here's the updated version.</div>
                                 </div>
                             </div>
@@ -121,7 +121,7 @@ export const Scene2: React.FC = () => {
                         {frame >= 100 && (
                             <div style={{ alignSelf: "flex-start", maxWidth: "55%", opacity: msg5Scale, transform: `scale(${msg5Scale})` }}>
                                 <div style={{ padding: 8, borderRadius: "16px 16px 16px 4px", background: "rgba(255,255,255,0.06)" }}>
-                                    <Img src={staticFile("man-with-cat/nanano banana man with cat last frame.png")} style={{ width: 240, height: 170, objectFit: "cover", borderRadius: 10 }} />
+                                    <Img src={staticFile("man-with-cat/nanano banana man with cat last frame.png")} style={{ width: 240, height: 170, objectFit: "contain", background: "rgba(0,0,0,0.3)", borderRadius: 10 }} />
                                     {/* download button */}
                                     <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "6px 4px", opacity: downloadOpacity, transform: `scale(${downloadPulse})` }}>
                                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" strokeWidth="2">

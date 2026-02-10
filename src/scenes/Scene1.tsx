@@ -131,7 +131,7 @@ export const Scene1: React.FC = () => {
                                     <div style={{ borderRadius: 12, overflow: "hidden", border: "1px solid rgba(255,255,255,0.08)" }}>
                                         <Img
                                             src={staticFile("man-with-cat/man.png")}
-                                            style={{ width: 340, height: 260, objectFit: "cover" }}
+                                            style={{ width: 340, height: 260, objectFit: "contain", background: "rgba(0,0,0,0.3)" }}
                                         />
                                     </div>
                                     <div style={{ padding: "10px 4px 4px", color: "rgba(255,255,255,0.4)", fontSize: 13 }}>

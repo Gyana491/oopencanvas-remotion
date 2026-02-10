@@ -29,10 +29,10 @@ const ROW1 = [
 ];
 
 const ROW2 = [
-    { node: "Input: Chair", color: "#3b82f6", image: "chair with table/chair input.png" },
-    { node: "Input: Table", color: "#a855f7", image: "chair with table/table input.png" },
-    { node: "Combined", color: "#f59e0b", image: "tryon/the model wearing the glass and the clothes.png" },
-    { node: "Output", color: "#ec4899", image: "tryon/the model.png" },
+    { node: "Input: Model", color: "#3b82f6", image: "tryon/the model.png" },
+    { node: "Input: Cloth", color: "#a855f7", image: "tryon/the-cloth.png" },
+    { node: "TryOn", color: "#f59e0b", image: "tryon/the glass.png" },
+    { node: "Styled Result", color: "#ec4899", image: "tryon/the model wearing the glass and the clothes.png" },
 ];
 
 /* highlight phases synced to narration */
@@ -149,13 +149,14 @@ export const Scene9: React.FC = () => {
                             >
                                 {stage.node}
                             </div>
-                            <div style={{ height: 160 }}>
+                            <div style={{ height: 200 }}>
                                 <Img
                                     src={staticFile(stage.image)}
                                     style={{
                                         width: "100%",
                                         height: "100%",
-                                        objectFit: "cover",
+                                        objectFit: "contain",
+                                        background: "rgba(0,0,0,0.3)",
                                     }}
                                 />
                             </div>
@@ -214,10 +215,10 @@ export const Scene9: React.FC = () => {
                 )}
 
                 {/* Row 1: Man with Cat */}
-                {renderRow(ROW1, 120, 8, "Pipeline 1")}
+                {renderRow(ROW1, 100, 8, "Man + Cat")}
 
-                {/* Row 2: Chair with Table */}
-                {renderRow(ROW2, 380, 28, "Pipeline 2")}
+                {/* Row 2: TryOn */}
+                {renderRow(ROW2, 420, 28, "TryOn")}
 
                 {/* Bottom text */}
                 <div

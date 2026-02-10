@@ -146,7 +146,8 @@ export const Scene15: React.FC = () => {
                                     style={{
                                         width: "100%",
                                         height: "100%",
-                                        objectFit: "cover",
+                                        objectFit: "contain",
+                                        background: "rgba(0,0,0,0.3)",
                                     }}
                                 />
                             </div>

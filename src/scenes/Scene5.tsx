@@ -228,7 +228,7 @@ const ResultCard: React.FC<{ src: string; label: string; scale: number }> = ({
     >
         <Img
             src={staticFile(src)}
-            style={{ width: "100%", height: "100%", objectFit: "cover" }}
+            style={{ width: "100%", height: "100%", objectFit: "contain", background: "rgba(0,0,0,0.3)" }}
         />
         <div
             style={{
